@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Verifikasi Ijazah</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+body{
+    margin:0;
+    background:linear-gradient(120deg,#eaf2ff,#f4fff8);
+    color:#333;
+}
+
+/* HEADER */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+}
+.logo{
+    font-weight:bold;
+    font-size:20px;
+    color:#1a73e8;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.logo img{
+    width:38px;
+}
+.search{
+    width:40px;
+    height:40px;
+    background:#1a73e8;
+    color:#fff;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* MAIN */
+main{
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+.back{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:30px;
+}
+.back span{
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    border:1px solid #ccc;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* FORM */
+.form{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:40px;
+}
+.form input{
+    padding:14px 18px;
+    border-radius:30px;
+    border:1px solid #ddd;
+    min-width:230px;
+    outline:none;
+}
+.form input:focus{
+    border-color:#1a73e8;
+}
+.captcha{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.captcha span{
+    font-weight:bold;
+}
+
+/* BUTTON */
+.btn{
+    padding:14px 30px;
+    border-radius:30px;
+    border:none;
+    background:#1a73e8;
+    color:#fff;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+.btn:hover{ background:#1558b0; }
+.btn:active{ transform:scale(.97); }
+
+/* EMPTY STATE */
+.empty{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+}
+.empty img{
+    width:150px;
+    margin-bottom:20px;
+}
+.empty p{
+    font-size:14px;
+    color:#777;
+}
+
+/* LOADING & RESULT */
+#loading{
+    display:none;
+    text-align:center;
+    margin-top:30px;
+    font-size:15px;
+    color:#555;
+}
+#hasilVerifikasi{
+    display:none;
+    text-align:center;
+    margin-top:30px;
+}
+#hasilVerifikasi img{
+    width:80px;
+}
+#hasilVerifikasi h2{
+    color:#2e7d32;
+}
+
+/* FOOTER */
+footer{
+    margin-top:100px;
+    background:#f5f8fd;
+    padding:50px 40px 20px;
+}
+.footer-container{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1.6fr 1fr 1fr;
+    gap:40px;
+}
+.footer-col h4{ margin-bottom:12px; }
+.footer-col p{
+    font-size:14px;
+    color:#555;
+}
+.copyright{
+    margin-top:40px;
+    padding-top:20px;
+    border-top:1px solid #ddd;
+    text-align:center;
+    font-size:13px;
+    color:#777;
+}
+
+/* ======================
+   RESPONSIVE MODE HP
+====================== */
+@media (max-width:600px){
+
+    header{
+        padding:15px 20px;
+    }
+
+    .logo{
+        font-size:16px;
+    }
+
+    .logo img{
+        width:30px;
+    }
+
+    main{
+        padding:10px;
+    }
+
+    .form{
+        gap:10px;
+    }
+
+    .form input{
+        width:100%;
+        min-width:unset;
+    }
+
+    .btn{
+        width:100%;
+    }
+
+    .captcha{
+        width:100%;
+        justify-content:space-between;
+    }
+
+    footer{
+        padding:30px 20px 15px;
+    }
+
+    .footer-container{
+        grid-template-columns:1fr;
+        gap:20px;
+        text-align:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg/500px-Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg.png">
+        Kemendikbud
+    </div>
+    <div class="search">🔍</div>
+</header>
+
+<main>
+    <div class="back">
+        <span>←</span>
+        <div>Verifikasi Ijazah</div>
+    </div>
+
+    <div class="form">
+        <input id="nama" placeholder="Nama Pemilik Ijazah">
+        <input id="nomor" placeholder="Nomor Ijazah Nasional">
+        <div class="captcha">
+            <span>11 + 9 =</span>
+            <input id="captcha" placeholder="Captcha">
+        </div>
+        <button class="btn" id="verifikasiBtn">Verifikasi</button>
+    </div>
+
+    <div class="empty" id="emptyState">
+        <img src="https://cdn-icons-png.flaticon.com/512/942/942748.png">
+        <h3>Belum ada data tersedia.</h3>
+        <p>Silakan lakukan verifikasi melalui formulir di atas.</p>
+    </div>
+
+    <div id="loading">Sedang memverifikasi ijazah...</div>
+
+    <div id="hasilVerifikasi">
+        <img src="https://cdn-icons-png.flaticon.com/512/190/190411.png">
+        <h2>
+            Ijazah Anda Sudah Terdaftar<br>
+            Di Kemendikdasmen
+        </h2>
+    </div>
+</main>
+
+<footer>
+<div class="footer-container">
+    <div class="footer-col">
+        <strong>KEMENTERIAN PENDIDIKAN DASAR DAN MENENGAH</strong>
+        <p>Jl. RE Martadinata KM 15.5, Tangerang Selatan</p>
+        <p>☎️ 021 741 8808</p>
+    </div>
+    <div class="footer-col">
+        <h4>Tautan</h4>
+        <p>Beranda</p>
+        <p>Laman Pusdatin</p>
+    </div>
+    <div class="footer-col">
+        <h4>Tetap Terhubung</h4>
+        <p>Facebook</p>
+        <p>Instagram</p>
+        <p>Youtube</p>
+    </div>
+</div>
+
+<div class="copyright">
+    © 2026 Kementerian Pendidikan Dasar dan Menengah
+</div>
+</footer>
+
+<script>
+verifikasiBtn.onclick = () => {
+    if(!nama.value || !nomor.value || !captcha.value){
+        alert("Mohon lengkapi semua data.");
+        return;
+    }
+    if(captcha.value !== "20"){
+        alert("Captcha salah.");
+        return;
+    }
+
+    emptyState.style.display = "none";
+    hasilVerifikasi.style.display = "none";
+    loading.style.display = "block";
+
+    setTimeout(() => {
+        loading.style.display = "none";
+        hasilVerifikasi.style.display = "block";
+    }, 2000);
+};
+</script>
+
+</body>
+</html>

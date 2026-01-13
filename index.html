@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Data Induk Ijazah</title>
+
+<!-- FAVICON LOGO KEMENDIKBUD -->
+<link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/9/9f/Logo_Kemendikbud.png">
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:"Segoe UI", Arial, sans-serif;
+}
+body{
+    margin:0;
+    background:linear-gradient(120deg,#f3f9ff 10%, #eefcf6 50%, #f7fbff 90%);
+    color:#1f2937;
+}
+
+/* HEADER */
+header{
+    padding:20px 40px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+header img{
+    width:36px;
+}
+
+.logo-text{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-weight:600;
+    color:#2563eb;
+    font-size:18px;
+}
+
+/* VERIFIED BADGE */
+.verified-badge svg{
+    width:14px;
+    height:14px;
+}
+.verified-badge circle{
+    fill:#1d9bf0;
+}
+.verified-badge path{
+    fill:none;
+    stroke:#fff;
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+/* HERO */
+.hero{
+    max-width:1200px;
+    margin:auto;
+    padding:40px;
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    align-items:center;
+    gap:40px;
+}
+
+/* BADGE */
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:#eaf2ff;
+    color:#2563eb;
+    font-size:13px;
+    padding:8px 14px;
+    border-radius:20px;
+    margin-bottom:22px;
+}
+
+/* TEXT */
+.hero h1{
+    font-size:48px;
+    font-weight:800;
+    line-height:1.2;
+    margin-bottom:20px;
+}
+.hero p{
+    color:#4b5563;
+    font-size:16px;
+    line-height:1.7;
+    max-width:520px;
+    margin-bottom:30px;
+}
+
+/* BUTTON */
+.hero a{
+    text-decoration:none;
+}
+.hero button{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 28px;
+    border:none;
+    border-radius:30px;
+    background:#3b82f6;
+    color:#fff;
+    font-size:15px;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(59,130,246,.3);
+    transition:.3s;
+}
+.hero button:hover{
+    background:#2563eb;
+    transform:translateY(-2px);
+}
+
+/* IMAGE */
+.hero img{
+    width:100%;
+    max-width:520px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    header{
+        padding:15px 20px;
+    }
+    .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+        padding:20px;
+    }
+    .hero p{
+        margin-left:auto;
+        margin-right:auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg/500px-Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg.png">
+    
+    <span class="logo-text">
+        Kemendikbud
+        <span class="verified-badge" title="Akun Resmi Terverifikasi">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="12"/>
+                <path d="M7 12.5l3 3 7-7"/>
+            </svg>
+        </span>
+    </span>
+</header>
+
+<section class="hero">
+    <div>
+        <div class="badge">
+            👋 SELAMAT DATANG DI PORTAL DATA INDUK IJAZAH
+        </div>
+
+        <h1>
+            Solusi Digital untuk<br>
+            Dokumen Akademik Anda
+        </h1>
+
+        <p>
+            Platform digital yang memudahkan pengelolaan, verifikasi,
+            dan pengunduhan ijazah. Membantu lembaga pendidikan dalam
+            memastikan keabsahan dokumen akademik secara efisien.
+        </p>
+
+        <a href="verifikasi.html">
+            <button>
+                🔍 Verifikasi Ijazah
+            </button>
+        </a>
+    </div>
+
+    <div>
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivNCk0QtrwDqeJA4ssR9jyPTOCmpU1K1C0T0LoGwaMszgrXMvQRFPHWXan1OaZl0uc5LRlx57tu5l5kdmC30D3la0kAyDcnwdgJYbzPgroT0O99iRqYc4IRzhkDqT5dxBFtAFORP0UfuFmUVgnKYVgPQX2I6Kq4e3Z-P_eqaBzHLrGgX9eGNJox1JjUNU/w640-h640/ilustrasi%20home.png">
+    </div>
+</section>
+
+</body>
+</html>
